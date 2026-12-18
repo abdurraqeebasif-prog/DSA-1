@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playfair Cipher Lab - ABDUR RAQEEB</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b}
+header{background:linear-gradient(135deg,#2563eb,#1e40af);color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:32px}header p{opacity:.9;margin:6px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:13px;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:white;padding:12px;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:10}
+nav button{border:1px solid #dbeafe;background:#eff6ff;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:600}
+nav button.active,nav button:hover{background:#2563eb;color:white}
+.container{max-width:1000px;margin:20px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+h2{color:#1e40af;margin-top:0}h3{color:#2563eb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;font-size:13px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 12px;font-size:15px}
+.btn{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btn.green{background:#16a34a}.btn.orange{background:#ea580c}.btn.dark{background:#0f172a}
+.output{background:#0f172a;color:#7dd3fc;padding:16px;border-radius:12px;word-break:break-all;min-height:60px;white-space:pre-wrap}
+.pill{display:inline-block;background:#dbeafe;color:#1e40af;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #e2e8f0;padding:9px;text-align:center}th{background:#eff6ff}
+.matrix{margin:auto;width:fit-content}.matrix td{width:46px;height:46px;font-weight:800;font-size:18px;background:#eff6ff;color:#1e40af}
+.quiz-opt{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;padding:11px;border-radius:10px;margin:7px 0;cursor:pointer}
+.quiz-opt:hover{background:#dbeafe}.hidden{display:none}
+.stat{display:flex;gap:12px;flex-wrap:wrap}.stat div{background:#eff6ff;padding:14px;border-radius:12px;flex:1;min-width:140px;text-align:center}.stat b{font-size:22px;color:#2563eb}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🔐 Playfair Cipher Lab</h1>
+<p>Digraph Cipher • 5x5 Matrix • Charles Wheatstone 1854</p>
+<p><b>ABDUR RAQEEB</b> | Roll No: <b>25021598-269</b> | InfoSec Project</p>
+<span class="badge">Interactive • Learn • Encrypt • Attack • Quiz</span>
+</header>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('how',this)">⚙️ How It Works</button>
+<button onclick="show('lab',this)">🔒 Encrypt / Decrypt</button>
+<button onclick="show('attack',this)">🎯 Attack Lab</button>
+<button onclick="show('limit',this)">⚠️ Limitations</button>
+<button onclick="show('attacks',this)">🛡️ Attacks</button>
+<button onclick="show('counter',this)">🛡️ Countermeasures</button>
+<button onclick="show('app',this)">🌍 Applications</button>
+<button onclick="show('quiz',this)">📝 Quiz</button>
+</nav>
+<div class="container">
+<div id="home" class="card">
+<h2>Welcome to Playfair Cipher Lab</h2>
+<p>Playfair duniya ka pehla <b>Digraph Cipher</b> hai. Is me 1 letter nahi, <b>2 letters ek sath</b> encrypt hote hain. Is liye frequency analysis se todna mushkil tha.</p>
+<div class="stat"><div><b>5x5</b><br>Matrix</div><div><b>2</b><br>Letters Together</div><div><b>25</b><br>Letters (I=J)</div><div><b>1854</b><br>Invented</div></div>
+<p><span class="pill">Golden Rule:</span> Same Row = Right Shift, Same Column = Down Shift, Rectangle = Corner Swap</p>
+<h3>Example</h3><p><b>Key:</b> MONARCHY &nbsp; <b>Plaintext:</b> HELLO</p><p><b>Digraphs:</b> HE - LX - LO &nbsp; <b>Ciphertext:</b> <span style="color:#2563eb;font-weight:700">CF SU PM</span></p>
+<button class="btn" onclick="show('lab',document.querySelectorAll('nav button')[2])">Try Encrypt Now →</button>
+</div>
+<div id="how" class="card hidden">
+<h2>How Playfair Works? - 4 Steps</h2>
+<h3>Step 1: 5x5 Matrix Banao</h3><p>Key ke letters pehle (duplicate hata ke), phir baqi A-Z (J ko I me mila do). Key = MONARCHY:</p>
+<table class="matrix"><tr><td>M</td><td>O</td><td>N</td><td>A</td><td>R</td></tr><tr><td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td></tr><tr><td>E</td><td>F</td><td>G</td><td>I</td><td>K</td></tr><tr><td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr><tr><td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td></tr></table>
+<h3>Step 2: Message ko Pairs me Todo</h3><p>HELLO → HE LX LO. Same pair me dono same hon (LL) to beech me X dalo. Odd length ho to end pe X dalo.</p>
+<h3>Step 3: 3 Rules Lagao</h3><table><tr><th>Case</th><th>Rule</th></tr><tr><td>Same Row</td><td>Har letter ko Right wala letter lo</td></tr><tr><td>Same Column</td><td>Har letter ko Neeche wala letter lo</td></tr><tr><td>Rectangle</td><td>Har letter ko usi Row me dusre letter ke Column wala letter lo</td></tr></table>
+<h3>Step 4: Decrypt = Ulta</h3><p>Same Row me Left, Same Column me Up, Rectangle me same corner swap.</p>
+</div>
+<div id="lab" class="card hidden">
+<h2>🔒 Encrypt / Decrypt Lab</h2>
+<div class="grid"><div>
+<label>Keyword</label><input id="key" value="MONARCHY">
+<label>Message</label><textarea id="inText" rows="3">HELLO WORLD</textarea>
+<label>Mode</label><select id="mode"><option value="enc">Encrypt</option><option value="dec">Decrypt</option></select>
+<button class="btn" onclick="runPlayfair()">Run Playfair →</button>
+<button class="btn green" style="margin-top:8px" onclick="copyOut()">Copy Result</button>
+</div><div>
+<label>5x5 Matrix</label><div class="output" id="matrixOut">Matrix will appear here...</div>
+<label>Result</label><div class="output" id="outText">Result will appear here...</div>
+<label>Steps</label><div class="output" id="steps" style="color:#e2e8f0;font-size:12px">Steps will appear here...</div>
+</div></div>
+</div>
+<div id="attack" class="card hidden">
+<h2>🎯 Attack Lab - Digraph Frequency</h2>
+<p>Playfair ko <b>Digraph Frequency</b> se toda jata hai. Ciphertext paste karo, lab common digraphs batayega.</p>
+<label>Ciphertext</label><textarea id="atkText" rows="2">CFSUPM</textarea>
+<button class="btn orange" onclick="attackLab()">Analyze Digraphs →</button>
+<div class="output" id="atkOut" style="margin-top:12px">Attack result will appear here...</div>
+</div>
+<div id="limit" class="card hidden"><h2>⚠️ Limitations</h2><ul><li>J aur I ek hi samjhe jate hain.</li><li>Message me X add karna padta hai.</li><li>Key choti ho to matrix predict ho jata hai.</li><li>Long messages pe digraph frequency se toot jata hai.</li><li>Numbers aur symbols support nahi karta.</li></ul></div>
+<div id="attacks" class="card hidden"><h2>🛡️ Types of Attacks</h2><table><tr><th>Attack</th><th>How it Works</th><th>Success</th></tr><tr><td>Digraph Frequency</td><td>Common digraphs TH, HE ko match karo</td><td>High</td></tr><tr><td>Known-Plaintext</td><td>1 pair pata ho to matrix ka hissa pata chalta hai</td><td>Medium</td></tr><tr><td>Hill Climbing</td><td>Computer random matrix try karke score karta hai</td><td>Very High</td></tr></table></div>
+<div id="counter" class="card hidden"><h2>🛡️ Countermeasures</h2><ul><li><b>Long Random Keyword:</b> Chota keyword mat use karo.</li><li><b>Double Playfair:</b> Message ko 2 baar encrypt karo.</li><li><b>Use AES:</b> Real life me Playfair mat use karo.</li><li><b>Keep Message Short:</b> Choti message pe attack fail hota hai.</li><li><b>Change Key Often:</b> Har message ke liye nayi key.</li></ul></div>
+<div id="app" class="card hidden"><h2>🌍 Real-Life Applications</h2><div class="grid"><div class="card"><h3>🪖 WW1 British Army</h3><p>WW1 me British Army ne real war me use kiya tha.</p></div><div class="card"><h3>🎓 Teaching Cipher</h3><p>Universities me digraph aur matrix sikhane ke liye use hota hai.</p></div><div class="card"><h3>🧩 Puzzle / CTF</h3><p>CTF aur puzzle games me abhi bhi aata hai.</p></div><div class="card"><h3>🔐 Base for Modern Ciphers</h3><p>Isi se aage Hill Cipher aur Block Cipher bane.</p></div></div></div>
+<div id="quiz" class="card hidden"><h2>📝 Quiz - Test Yourself</h2><div id="quizBox"></div><p id="quizScore" style="font-weight:700;color:#16a34a"></p><button class="btn dark" onclick="loadQuiz()">Restart Quiz</button></div>
+</div>
+<footer>Made by <b>ABDUR RAQEEB</b> | Roll No: 25021598-269 | Playfair Cipher Lab | InfoSec Project</footer>
+<script>
+function buildMatrix(key){key=key.toUpperCase().replace(/[^A-Z]/g,'').replace(/J/g,'I');let seen=new Set(),arr=[];for(let c of key){if(!seen.has(c)){seen.add(c);arr.push(c);}}for(let i=0;i<26;i++){let c=String.fromCharCode(65+i);if(c==='J')continue;if(!seen.has(c)){seen.add(c);arr.push(c);}}return arr;}
+function posOf(arr,ch){let i=arr.indexOf(ch);return {r:Math.floor(i/5),c:i%5};}
+function prep(text){let t=text.toUpperCase().replace(/[^A-Z]/g,'').replace(/J/g,'I');let out=[];for(let i=0;i<t.length;i++){let a=t[i];let b=t[i+1];if(b===undefined){out.push(a+'X');break;}if(a===b){out.push(a+'X');}else{out.push(a+b);i++;}}return out;}
+function runPlayfair(){let key=document.getElementById('key').value||'MONARCHY';let arr=buildMatrix(key);let mat='';for(let r=0;r<5;r++)mat+=arr.slice(r*5,r*5+5).join('  ')+'\n';document.getElementById('matrixOut').innerText=mat;let mode=document.getElementById('mode').value;let txt=document.getElementById('inText').value;let pairs;let steps='';if(mode==='enc'){pairs=prep(txt);steps+='Digraphs: '+pairs.join(' ')+'\n';}else{let t=txt.toUpperCase().replace(/[^A-Z]/g,'');pairs=[];for(let i=0;i<t.length;i+=2)pairs.push(t.substr(i,2));steps+='Cipher Pairs: '+pairs.join(' ')+'\n';}let res='';for(let p of pairs){let a=posOf(arr,p[0]),b=posOf(arr,p[1]);let na,nb,rule='';let dir=mode==='enc'?1:-1;if(a.r===b.r){na={r:a.r,c:(a.c+dir+5)%5};nb={r:b.r,c:(b.c+dir+5)%5};rule='Same Row';}else if(a.c===b.c){na={r:(a.r+dir+5)%5,c:a.c};nb={r:(b.r+dir+5)%5,c:b.c};rule='Same Column';}else{na={r:a.r,c:b.c};nb={r:b.r,c:a.c};rule='Rectangle';}let enc=arr[na.r*5+na.c]+arr[nb.r*5+nb.c];res+=enc;steps+=p+' -> '+enc+' ('+rule+')\n';}document.getElementById('outText').innerText=res;document.getElementById('steps').innerText=steps;}
+function copyOut(){navigator.clipboard.writeText(document.getElementById('outText').innerText);alert('Copied!');}
+function attackLab(){let t=document.getElementById('atkText').value.toUpperCase().replace(/[^A-Z]/g,'');let map={};for(let i=0;i<t.length;i+=2){let d=t.substr(i,2);map[d]=(map[d]||0)+1;}let sorted=Object.entries(map).sort((a,b)=>b[1]-a[1]);let s='Total Digraphs: '+(t.length/2)+'\nTop Digraphs:\n';sorted.slice(0,8).forEach(e=>{s+=e[0]+' = '+e[1]+' times\n';});s+='\nTip: English me sab se common TH, HE, IN, ER, AN hain.';document.getElementById('atkOut').innerText=s;}
+function show(id,btn){document.querySelectorAll('.container > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const QUIZ=[{q:"Playfair me kitne letters ki matrix hoti hai?",o:["4x4","5x5","6x6","3x3"],a:1},{q:"Playfair me kaunsa letter missing hota hai?",o:["J (I me mil jata hai)","Q","Z","X"],a:0},{q:"Same Row me kya karte hain?",o:["Left lo","Right lo","Up lo","Corner lo"],a:1},{q:"HELLO ke digraphs kya honge?",o:["HE LL O","HE LX LO","HEL LO","HE LO X"],a:1},{q:"Rectangle case me kya hota hai?",o:["Right shift","Corner swap","Down shift","Kuch nahi"],a:1}];
+let qi=0,score=0;function loadQuiz(){qi=0;score=0;document.getElementById('quizScore').innerText='';showQ();}
+function showQ(){if(qi>=QUIZ.length){document.getElementById('quizBox').innerHTML='<h3>Quiz Khatam! 🎉</h3><p>Score: '+score+' / '+QUIZ.length+'</p>';return;}let q=QUIZ[qi];document.getElementById('quizBox').innerHTML='<h3>Q'+(qi+1)+'. '+q.q+'</h3>'+q.o.map((opt,i)=>'<button class="quiz-opt" onclick="checkQuiz('+i+')">'+opt+'</button>').join('');}
+function checkQuiz(i){if(i===QUIZ[qi].a){score++;alert('Correct! ✅');}else{alert('Wrong! ❌ Correct: '+QUIZ[qi].o[QUIZ[qi].a]);}qi++;showQ();document.getElementById('quizScore').innerText='Score: '+score+' / '+QUIZ.length;}
+loadQuiz();
+</script>
+</body>
+</html>
